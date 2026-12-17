@@ -1,0 +1,16 @@
+{
+  "project": "{{slug}}",
+  "title": "{{片名}}",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationFrames": null
+  },
+  "scenes": [],
+  "tracks": [],
+  "events": [],
+  "notes": [
+    "此文件仅供创作记录。渲染示例使用 examples/doorbell/ 自带的时间线。"
+  ]
+}

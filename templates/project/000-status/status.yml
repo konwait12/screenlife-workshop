@@ -1,0 +1,25 @@
+project_id: "{{slug}}"
+title: "{{片名}}"
+kind: video_production
+status: intake
+created_at: "{{date}}"
+source_script: null
+target:
+  platform: ""
+  aspect_ratio: "9:16"
+  resolution: "1080x1920"
+  frame_rate: 30
+  target_duration_seconds: null
+creative_assumptions: []
+references: []
+deliverables:
+  research: pending
+  script: pending
+  timeline: pending
+  storyboard: pending
+  interfaces: pending
+  image_assets: pending
+  audio: pending
+  preview: pending
+  master_video: pending
+notes: []
