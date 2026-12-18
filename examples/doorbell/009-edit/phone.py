@@ -1,5 +1,20 @@
 from ui import *
-import maps, world
+import maps
+from stills import StillTrack
+
+
+@lru_cache(1)
+def photos():
+    starts = [i for i, (_, key, _) in enumerate(T["scenes"]) if key == "live"]
+    if len(starts) != 1:
+        raise ValueError("This example expects one live scene")
+    i = starts[0]
+    end = T["scenes"][i + 1][0] if i + 1 < len(T["scenes"]) else D
+    return StillTrack(
+        T["peephole"],
+        P / "007-assets" / "peephole",
+        round((end - T["scenes"][i][0]) * FPS),
+    )
 
 
 @lru_cache(140)
@@ -129,7 +144,7 @@ def camera(t, elapsed):
     d = Draw(m)
     heading(d, t, "我家门口", "602   ·   智能猫眼")
     y = 87
-    pic = world.view(elapsed, 810).resize((1080, 1080), Image.Resampling.BILINEAR)
+    pic = photos().image(round(elapsed * FPS))
     put(m, pic, 0, y)
     d.rect(9, y + 8, 118, 20, "#10181a", 3)
     d.txt(15, y + 18, clock(t, True) + "   CAM 602", 11, white, "lm", True)
@@ -199,7 +214,12 @@ def frame(t):
     if k == "live":
         for a, b, who, msg, app in T["banner"]:
             if a <= t < b:
-                v = gate(t, a, min(b, T["scenes"][i + 1][0]), 0.24)
+                v = gate(
+                    t,
+                    a,
+                    min(b, T["scenes"][i + 1][0] if i + 1 < len(T["scenes"]) else D),
+                    0.24,
+                )
                 banner(m, t, who, msg, app, 29 - 110 * (1 - v), v)
     if t < 0.24:
         m = ImageEnhance.Brightness(m).enhance(0.25 + 0.75 * ease(t / 0.24))

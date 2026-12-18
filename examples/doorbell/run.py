@@ -79,33 +79,41 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
-        choices=["check", "preview", "render", "verify"],
+        choices=["check", "preview", "rehearse", "render", "verify"],
         nargs="?",
-        default="render",
+        default="rehearse",
     )
     action = parser.parse_args().action
     check()
+    import phone, score, render
+
+    try:
+        track = phone.photos()
+        if action == "render":
+            track.require_all()
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(len(track.rows), "camera beats. Missing:", ", ".join(track.missing) or "none")
     if action == "check":
         return
     out = ROOT / "010-export"
     out.mkdir(exist_ok=True)
-    movie = out / "doorbell.mp4"
+    movie = out / (
+        "doorbell-rehearsal.mp4" if action == "rehearse" else "doorbell-final.mp4"
+    )
     if action == "verify":
         return verify(movie)
-    for name in ["clang++"] + (["ffmpeg", "ffprobe"] if action == "render" else []):
-        if not shutil.which(name):
-            raise SystemExit("Missing tool: " + name)
-    import hall, phone, score, render
-
-    hall.build()
-    hall.tex.cache_clear()
+    if action != "preview":
+        for name in ["ffmpeg", "ffprobe"]:
+            if not shutil.which(name):
+                raise SystemExit("Missing tool: " + name)
     if action == "preview":
         dest = out / "preview.jpg"
         phone.boardproof(dest, [2, 6.45, 10.3, 14, 27])
         print(dest)
         return
     score.sound()
-    render.render()
+    render.render(rehearsal=action == "rehearse")
     verify(movie)
 
 

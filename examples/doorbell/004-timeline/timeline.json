@@ -224,5 +224,67 @@
       0
     ]
   ],
-  "memo": []
+  "memo": [],
+  "peephole": [
+    {
+      "frame": 0,
+      "file": "01-empty.jpg",
+      "beat": "对门把手上挂着一把伞"
+    },
+    {
+      "frame": 26,
+      "file": "02-edge.jpg",
+      "beat": "右侧露出一角湿雨衣"
+    },
+    {
+      "frame": 64,
+      "file": "03-shoulder.jpg",
+      "beat": "一侧肩膀挡住右门框"
+    },
+    {
+      "frame": 102,
+      "file": "04-back.jpg",
+      "beat": "背影停在对门前"
+    },
+    {
+      "frame": 145,
+      "file": "05-raised.jpg",
+      "beat": "袖口抬到门板前"
+    },
+    {
+      "frame": 156,
+      "file": "06-touch.jpg",
+      "beat": "袖口碰到门板"
+    },
+    {
+      "frame": 163,
+      "file": "07-withdraw.jpg",
+      "beat": "袖口离开门板"
+    },
+    {
+      "frame": 168,
+      "file": "08-second.jpg",
+      "beat": "第二下触门"
+    },
+    {
+      "frame": 180,
+      "file": "09-pause.jpg",
+      "beat": "袖子悬在半空"
+    },
+    {
+      "frame": 188,
+      "file": "10-third.jpg",
+      "beat": "第三下，帽檐偏向右侧"
+    },
+    {
+      "frame": 221,
+      "file": "11-turn.jpg",
+      "beat": "帽檐缓慢转向门镜"
+    },
+    {
+      "frame": 265,
+      "file": "12-hollow.jpg",
+      "beat": "帽内透出门板的纹路"
+    }
+  ]
 }

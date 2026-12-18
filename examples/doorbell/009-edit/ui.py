@@ -1,7 +1,7 @@
 from score import *
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps, ImageEnhance
 import random
-import hall
+import screen
 
 W, H = 1080, 1920
 ink = "#141414"
@@ -21,9 +21,9 @@ def pts(*xy):
 @lru_cache(125)
 def font(sz, bold=False, latin=False):
     if latin:
-        f = hall.latin if bold else hall.regular
+        f = screen.latin if bold else screen.regular
         return ImageFont.truetype(f, px(sz))
-    return ImageFont.truetype(hall.han, px(sz), index=0)
+    return ImageFont.truetype(screen.han, px(sz), index=0)
 
 
 class Draw:
@@ -185,14 +185,14 @@ def wallpaper():
     y, x = np.mgrid[0:H, 0:W].astype("f")
     f = (y / H) ** 1.45
     a = np.array([11, 27, 46]) + f[:, :, None] * [72, 99, 94]
-    a += hall.noise(W, H, 140, 41)[:, :, None] * f[:, :, None] * 7
-    a += hall.noise(W, H, 2)[:, :, None] * 1.4
+    a += screen.noise(W, H, 140, 41)[:, :, None] * f[:, :, None] * 7
+    a += screen.noise(W, H, 2)[:, :, None] * 1.4
     a += np.exp(-(((x - 791) / 173) ** 2) - ((y - 703) / 173) ** 2)[:, :, None] * [
         32,
         34,
         29,
     ]
-    m = Image.fromarray(hall.u8(a))
+    m = Image.fromarray(screen.u8(a))
     d = Draw(m)
     d.circle(263, 234, 11, "#ffedc4")
     rng = random.Random(338)

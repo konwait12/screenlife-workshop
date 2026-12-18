@@ -1,4 +1,4 @@
-"""Master 1080 x 1920, true 30 fps UI, 15 fps source door cameras."""
+"""Master 1080 x 1920, true 30 fps UI, hold each door camera still for its authored duration."""
 
 from phone import *
 import time, subprocess
@@ -19,12 +19,18 @@ def sample(i):
         return k
 
     if k == "live":
-        return k, i // 2
+        return k, photos().index(round((t - a) * FPS)), clock(t, True)
     return i
 
 
-def render():
-    out = P / "010-export" / "doorbell.mp4"
+def render(*, rehearsal=False):
+    if not rehearsal:
+        photos().require_all()
+    out = (
+        P
+        / "010-export"
+        / ("doorbell-rehearsal.mp4" if rehearsal else "doorbell-final.mp4")
+    )
     out.parent.mkdir(exist_ok=True)
     cmd = [
         "ffmpeg",
@@ -83,7 +89,12 @@ def render():
         for i in range(N):
             tag = sample(i)
             if tag != prev:
-                raw = frame(i / FPS).tobytes()
+                picture = frame(i / FPS)
+                if rehearsal:
+                    pen = Draw(picture)
+                    pen.rect(128, 602, 104, 22, "#20262d", 5)
+                    pen.txt(180, 613, "排练预览", 12, "#ffcb83")
+                raw = picture.tobytes()
                 prev = tag
             proc.stdin.write(raw)
             if i % 450 == 0:
